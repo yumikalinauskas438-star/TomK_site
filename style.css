@@ -1,0 +1,392 @@
+
+:root {
+    --bg-dark: #0a0a0c;
+    --bg-card: #141418;
+    --accent: #e50914;
+    --text-main: #f4f4f6;
+    --text-muted: #9ca3af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Header & Navegação por Abas */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(10, 10, 12, 0.95);
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    color: #fff;
+    background: #1f1f26;
+    border-bottom: 2px solid var(--accent);
+}
+
+/* Controlo de Seções (Abas) */
+.content-section {
+    display: none;
+    min-height: 75vh;
+    padding: 3rem 5%;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Palco Hero */
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.stage-info {
+    flex: 1;
+    min-width: 300px;
+    max-width: 550px;
+}
+
+.stage-info h1 {
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.stage-info p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+}
+
+.btn {
+    padding: 0.8rem 1.2rem;
+    border: 1px solid #333;
+    background: #1a1a1f;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: #2a2a32;
+    transform: translateY(-2px);
+}
+
+.btn.active {
+    border-color: #fff;
+    background: #333;
+}
+
+.btn-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-accent:hover {
+    background: #b80710;
+}
+
+/* Caixa de Legenda de Voz */
+.voice-box-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 320px;
+}
+
+.voice-subtitles {
+    background: #121216;
+    border: 1px solid #2a2a35;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.voice-subtitles .sub-en {
+    color: #ffd700;
+    font-style: italic;
+    margin-bottom: 0.3rem;
+}
+
+.voice-subtitles .sub-pt {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.subtitle {
+    font-style: italic;
+    color: var(--text-muted) !important;
+    min-height: 1.5rem;
+}
+
+/* Palco Animado */
+.stage-area {
+    flex: 1;
+    min-width: 300px;
+    height: 400px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.spotlight {
+    position: absolute;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 100%);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+}
+
+.stage-floor {
+    width: 100%;
+    height: 15px;
+    background: linear-gradient(90deg, transparent, #333, transparent);
+    border-radius: 50%;
+}
+
+.character {
+    position: relative;
+    transition: transform 0.3s ease;
+    transform-origin: bottom center;
+    z-index: 2;
+}
+
+.character.idle { animation: breathe 2.5s infinite ease-in-out; }
+@keyframes breathe {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.character.walking { animation: stageWalk 4s infinite linear; }
+.character.walking #leg-left { animation: legSwing 0.6s infinite alternate ease-in-out; transform-origin: 79px 195px; }
+.character.walking #leg-right { animation: legSwing 0.6s infinite alternate-reverse ease-in-out; transform-origin: 121px 195px; }
+
+@keyframes stageWalk {
+    0% { transform: translateX(0px); }
+    25% { transform: translateX(80px); }
+    50% { transform: translateX(0px); }
+    75% { transform: translateX(-80px); }
+    100% { transform: translateX(0px); }
+}
+
+@keyframes legSwing {
+    0% { transform: rotate(-18deg); }
+    100% { transform: rotate(18deg); }
+}
+
+.character.crouching { transform: translateY(45px) scaleY(0.82); }
+.character.crouching #guitar { transform: rotate(-5deg) translateY(10px); }
+
+/* Flashcards Aprimorados */
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+.section-header p { color: var(--text-muted); }
+
+.flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.flashcard {
+    background-color: transparent;
+    height: 210px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.flashcard:hover .card-inner {
+    box-shadow: 0 6px 16px rgba(229, 9, 20, 0.2);
+}
+
+.flashcard.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.8rem;
+    border-radius: 12px;
+    border: 1px solid #2a2a32;
+}
+
+.card-front {
+    background: var(--bg-card);
+    color: var(--text-main);
+}
+
+.card-front h3 { font-size: 1.05rem; line-height: 1.4; }
+.hint { font-size: 0.75rem; color: var(--accent); margin-top: 1rem; font-weight: bold; }
+
+.card-back {
+    background: #14141c;
+    color: #fff;
+    transform: rotateY(180deg);
+    border: 1px solid var(--accent);
+}
+
+.card-back p { font-size: 0.95rem; line-height: 1.5; }
+
+/* Bio & Gear Container */
+.info-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.info-container p { color: var(--text-muted); line-height: 1.6; margin-top: 1rem; margin-bottom: 2rem; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #222;
+}
+
+.card h3 { color: var(--accent); margin-bottom: 0.5rem; }
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid #222;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Responsividade Mobile Real */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .nav-btn {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 1rem 0.5rem;
+    }
+
+    .stage-info h1 {
+        font-size: 2.5rem;
+    }
+
+    .controls {
+        justify-content: center;
+        align-items: center;
+    }
+
+    .voice-box-wrapper {
+        width: 100%;
+    }
+
+    .stage-area {
+        height: 300px;
+        width: 100%;
+    }
+}
